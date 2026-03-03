@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block title %}Generator haseł{% endblock %}
+{% block main %}
+<h3>Generator haseł</h3>
+<div class="input-group mb-3" style="max-width: 300px;">
+  <input id="length" type="number" class="form-control" value="16" min="1" max="64">
+  <button id="gen-btn" class="btn btn-primary">Generuj</button>
+</div>
+<input id="result" class="form-control mb-3" readonly>
+<div class="mb-2">
+    <div id="password-strength-meter" class="progress" style="height: 5px;">
+      <div class="progress-bar" role="progressbar" style="width: 0%;" id="strength-bar"></div>
+    </div>
+    <small id="password-strength-text" class="form-text text-muted"></small>
+</div>
+<button id="copy-btn" class="btn btn-outline-secondary">Kopiuj</button>
+
+<script>
+document.getElementById('gen-btn').onclick = async () => {
+  const len = document.getElementById('length').value;
+  const res = await fetch(`/api/generate?len=${len}`);
+  const data = await res.json();
+  document.getElementById('result').value = data.password;
+  updateStrength(data.password);
+};
+document.getElementById('copy-btn').onclick = () => {
+  const r = document.getElementById('result');
+  navigator.clipboard.writeText(r.value);
+  alert('Skopiowano');
+};
+</script>
+{% endblock %}

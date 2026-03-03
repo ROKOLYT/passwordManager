@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block title %}Dodaj{% endblock %}
+{% block main %}
+<h3>Dodaj nowe hasło</h3>
+<form method="post">
+  <input class="form-control mb-2" name="name" placeholder="Nazwa (opcjonalnie)">
+
+  <input class="form-control mb-2" name="url" placeholder="URL">
+
+  <input class="form-control mb-2" name="username" placeholder="Login" required>
+
+  <div class="input-group mb-2" style="max-width: 400px;">
+    <input id="password" class="form-control" name="password" placeholder="Hasło" type="password" required>
+    <button id="gen-btn" class="btn btn-outline-secondary" type="button">
+      <i class="fa fa-random"></i> Generuj
+    </button>
+  </div>
+
+  <div class="mb-2">
+    <div id="password-strength-meter" class="progress" style="height: 5px;">
+      <div class="progress-bar" role="progressbar" style="width: 0%;" id="strength-bar"></div>
+    </div>
+    <small id="password-strength-text" class="form-text text-muted"></small>
+  </div>
+
+  <input class="form-control mb-2" name="category" placeholder="Kategoria (opcjonalnie)">
+
+  <button class="btn btn-success" type="submit">Dodaj</button>
+</form>
+
+<script>
+document.getElementById('gen-btn').addEventListener('click', async () => {
+    const len = 16; 
+    try {
+        const res = await fetch(`/api/generate?len=${len}`);
+        const data = await res.json();
+        const pwdInput = document.getElementById('password');
+        pwdInput.type = 'text';
+        pwdInput.value = data.password;
+        updateStrength(data.password);
+    } catch (err) {
+        alert('Nie udało się wygenerować hasła');
+    }
+});
+
+const passwordInput = document.getElementById('password');
+passwordInput.addEventListener('input', () => {
+    updateStrength(passwordInput.value);
+});
+</script>
+{% endblock %}

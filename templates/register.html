@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block title %}Rejestracja{% endblock %}
+{% block main %}
+<h3>Rejestracja</h3>
+<form method="post" style="max-width: 300px;">
+  <input class="form-control mb-2" name="username" placeholder="Login" required>
+  <input class="form-control mb-2" name="password" placeholder="Hasło" type="password" required>
+  <input class="form-control mb-2" name="confirmation" placeholder="Potwierdź" type="password" required>
+  <button class="btn btn-success" type="submit">Zarejestruj</button>
+</form>
+{% endblock %}

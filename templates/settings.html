@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block title %}Ustawienia{% endblock %}
+{% block main %}
+<h3>Ustawienia</h3>
+<form method="post" style="max-width: 400px;">
+  <label>Nowe Hasło</label>
+  <input class="form-control mb-2" name="new_master" type="password" required>
+  <label>Potwierdź</label>
+  <input class="form-control mb-2" name="confirm_master" type="password" required>
+  <button class="btn btn-warning" type="submit">Zapisz</button>
+</form>
+{% endblock %}

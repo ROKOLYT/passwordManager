@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Statystyki{% endblock %}
+{% block main %}
+<h3>Ilość wpisów według kategorii</h3>
+<canvas id="chart" style="max-width:600px;"></canvas>
+<script>
+  const ctx = document.getElementById('chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: {{ labels|tojson }},
+      datasets: [{
+        data: {{ counts|tojson }},
+        backgroundColor: ['#007bff','#dc3545','#ffc107','#28a745','#6c757d','#17a2b8']
+      }]
+    },
+    options: { responsive: true }
+  });
+</script>
+{% endblock %}

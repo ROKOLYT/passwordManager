@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block title %}Coś poszło nie tak{% endblock %}
+
+{% block main %}
+<div class="container text-center mt-5">
+    <h1 class="display-1">{{ top }}</h1>
+    <p class="lead">{{ bottom }}</p>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3">Powrót do strony głównej</a>
+</div>
+{% endblock %}

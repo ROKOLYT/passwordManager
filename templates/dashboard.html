@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2>Witaj, {{ username }}!</h2>
+    <input id="search" class="form-control mt-2" placeholder="Szukaj..." style="max-width: 300px;">
+  </div>
+  <button id="theme-toggle" class="btn btn-outline-secondary">🌙/☀️</button>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for c in credentials %}
+  <div class="col">
+    <div class="card cred-card h-100 shadow-sm fade-in" data-name="{{ c.name }}" data-category="{{ c.category or '' }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ c.name }}</h5>
+        <p class="card-text mb-1"><strong>URL:</strong> <a href="{{ c.url }}" target="_blank">{{ c.url }}</a></p>
+        <p class="card-text mb-1"><strong>Login:</strong> {{ c.username }}</p>
+        <p class="card-text mb-1"><strong>Hasło:</strong></p>
+        <div class="input-group input-group-sm mb-2">
+          <input id="pwd-{{ c.id }}" type="password" class="form-control" value="{{ c.password }}" readonly>
+          <button class="btn btn-outline-secondary" type="button" onclick="togglePassword({{ c.id }})">
+            <i class="fa fa-eye"></i>
+          </button>
+        </div>
+        {% if c.category %}
+        <span class="badge bg-secondary">{{ c.category }}</span>
+        {% endif %}
+      </div>
+      <div class="card-footer d-flex justify-content-between">
+        <button class="btn btn-sm btn-outline-primary" onclick="copyToClipboard('{{ c.username }}')">
+          Kopiuj login
+        </button>
+        <button class="btn btn-sm btn-outline-success" onclick="copyToClipboard(document.getElementById('pwd-{{ c.id }}').value)">
+          Kopiuj hasło
+        </button>
+        <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ c.id }}">
+          Edytuj
+        </button>
+        <form action="/remove" method="post">
+          <input type="hidden" name="id" value="{{ c.id }}">
+          <button type="submit" class="btn btn-sm btn-outline-danger">
+            Usuń
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="editModal{{ c.id }}" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content fade-in" action="{{ url_for('edit', cred_id=c.id) }}" method="post">
+        <div class="modal-header">
+          <h5 class="modal-title">Edytuj {{ c.name }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" name="name" class="form-control mb-2" value="{{ c.name }}" placeholder="Nazwa">
+          <input type="text" name="url" class="form-control mb-2" value="{{ c.url }}" placeholder="URL">
+          <input type="text" name="username" class="form-control mb-2" value="{{ c.username }}" placeholder="Login">
+          <input type="password" name="password" class="form-control mb-2" value="{{ c.password }}" placeholder="Hasło">
+          <input type="text" name="category" class="form-control" value="{{ c.category }}" placeholder="Kategoria">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zamknij</button>
+          <button type="submit" class="btn btn-primary">Zapisz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
